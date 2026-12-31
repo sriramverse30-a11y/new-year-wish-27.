@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100824">
+<title>New Year Wish ’27 | For Muthu Sudha Akka ✨</title>
+<style>
+:root{--gold:#ffe58a;--pink:#ff79c6;--mint:#8dffd5;--blue:#8bdcff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#3a176a 0%,#1b0c3c 42%,#090516 100%);color:#fff;font:16px/1.65 "Trebuchet MS",Arial,sans-serif;display:grid;place-items:center}
+body:before,body:after{content:"";position:fixed;inset:-30%;pointer-events:none;z-index:0}
+body:before{background:radial-gradient(circle at 20% 25%,#9b59ff33 0 2px,transparent 3px),radial-gradient(circle at 75% 35%,#fff7 0 1px,transparent 2px),radial-gradient(circle at 45% 70%,#ffb8e633 0 2px,transparent 3px);background-size:170px 160px,120px 130px,220px 190px;animation:drift 35s linear infinite}
+body:after{background:radial-gradient(ellipse at center,transparent 35%,#05020dbb 100%)}
+@keyframes drift{to{transform:translate3d(-70px,-90px,0)}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+main{position:relative;z-index:2;width:min(92vw,600px);max-height:92vh;overflow:auto;text-align:center;padding:30px 24px 34px;border:1px solid #ffffff24;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 25px 90px #0008,inset 0 1px #ffffff20;backdrop-filter:blur(12px)}
+.eyebrow{color:var(--blue);font-size:12px;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.08;margin:16px 0;color:var(--gold);text-shadow:0 0 12px #ffdb7b88,0 0 35px #ffb52e55}
+h2{font-size:clamp(22px,5vw,30px);color:var(--pink);margin:12px 0}
+p{margin:9px 0}
+#log{min-height:120px;text-align:left;margin:20px auto 0;max-width:460px;font-family:Consolas,monospace;font-size:clamp(14px,3.5vw,16px)}
+.line{margin:8px 0;overflow-wrap:anywhere}
+button{border:0;border-radius:999px;padding:14px 24px;margin:12px 5px 0;font-weight:800;font-size:15px;cursor:pointer;color:#251438;background:linear-gradient(110deg,#fff0a5,#ffc85a);box-shadow:0 8px 28px #ffc85a44;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff35;box-shadow:none}
+#controls{display:none}
+.progress{height:7px;border-radius:20px;background:#ffffff18;overflow:hidden;margin:14px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 14px var(--pink);transition:width .15s}
+#final{display:none;animation:appear 1s ease both}
+.wish{color:var(--mint);font-size:17px;margin:13px 0}
+.signature{color:var(--gold);margin-top:24px;font-weight:bold;letter-spacing:1px}
+.heart{display:inline-block;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.3)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#hint{color:#d6c9ed;font-size:13px;margin-top:14px}
+#soundState{font-size:12px;color:#d6c9ed}
+@media(max-width:420px){main{padding:24px 17px;border-radius:22px}#log{min-height:105px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <div class="eyebrow">A little New Year surprise · 2027</div>
+  <section id="intro">
+    <h1>Hey, Muthu Sudha akka! 👀</h1>
+    <p>Someone has prepared a tiny surprise for you...</p>
+    <p style="color:#d9c9f5">Ready to open your New Year message?</p>
+    <button id="start">Tap here akka ✨</button>
+    <div id="hint">Best experienced with the sound on — totally optional.</div>
+  </section>
+
+  <section id="loading" hidden>
+    <h2>Preparing your 2027...</h2>
+    <div id="log" aria-live="polite"></div>
+    <div class="progress"><span id="bar"></span></div>
+    <div id="controls"><button class="secondary" id="skip">Skip to wishes</button></div>
+  </section>
+
+  <section id="final">
+    <div class="eyebrow">A fresh chapter begins</div>
+    <h1>HAPPY NEW YEAR<br>2027 🎊</h1>
+    <h2>To Muthu Sudha akka 💖</h2>
+    <p class="wish">May this year bring you happiness, good health and countless reasons to smile.</p>
+    <p class="wish">May your exams go smoothly, your hard work pay off, and every new step take you closer to your dream of becoming a wonderful doctor. 🩺</p>
+    <p class="wish">Even though we haven't talked much in a while, wishing you nothing but the best always!</p>
+    <p class="wish">Stay happy, keep shining, and make 2027 an amazing year. ✨</p>
+    <p class="signature">Coded with love by,<br>Sriram <span class="heart">💛</span></p>
+    <button id="again" class="secondary">Watch the celebration again</button>
+  </section>
+  <div id="soundState">Sound effects: off</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('sky'),ctx=canvas.getContext('2d');
+let W,H,rockets=[],particles=[],running=false,audioCtx=null,soundOn=false,sequenceToken=0;
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(1,0,0,1,0,0)}
+addEventListener('resize',resize);resize();
+
+function tone(freq=440,duration=.12,type='sine',volume=.035){
+ if(!soundOn)return;
+ try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function burst(x,y){
+ const colors=['#ffe58a','#ff79c6','#8dffd5','#8bdcff','#ffffff'];
+ for(let i=0;i<65;i++){const a=Math.random()*Math.PI*2,s=(Math.random()*4+1)*devicePixelRatio;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,color:colors[Math.floor(Math.random()*colors.length)],r:(Math.random()*2+1)*devicePixelRatio});}
+ tone(180+Math.random()*180,.22,'triangle',.025);
+}
+function launch(){rockets.push({x:(.15+Math.random()*.7)*W,y:H,tx:(.15+Math.random()*.7)*W,ty:(.12+Math.random()*.45)*H,life:0})}
+function frame(){
+ ctx.clearRect(0,0,W,H);
+ if(running&&Math.random()<.035)launch();
+ rockets.forEach((r,i)=>{r.x+=(r.tx-r.x)*.055;r.y+=(r.ty-r.y)*.055;r.life++;
+  ctx.fillStyle='#fff2b5';ctx.beginPath();ctx.arc(r.x,r.y,2.5*devicePixelRatio,0,Math.PI*2);ctx.fill();
+  if(r.life>28){burst(r.x,r.y);rockets.splice(i,1);}
+ });
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035*devicePixelRatio;p.vx*=.985;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/75);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});
+ ctx.globalAlpha=1;requestAnimationFrame(frame);
+}
+frame();
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeLine(text,color,token){
+ const line=document.createElement('div');line.className='line';line.style.color=color||'#fff';$('log').appendChild(line);
+ for(const ch of text){if(token!==sequenceToken)return;line.textContent+=ch;await wait(24);}
+}
+async function showWishes(){sequenceToken++;$('intro').hidden=true;$('loading').hidden=true;$('final').style.display='block';running=true;for(let i=0;i<7;i++)setTimeout(launch,i*260);}
+async function begin(){
+ $('intro').hidden=true;$('loading').hidden=false;$('controls').style.display='block';
+ soundOn=true;$('soundState').textContent='Sound effects: on · tap to mute';
+ tone(660,.1);$('soundState').onclick=()=>{soundOn=!soundOn;$('soundState').textContent='Sound effects: '+(soundOn?'on · tap to mute':'off · tap to enable');if(soundOn)tone(660,.1)};
+ const token=++sequenceToken;
+ const tasks=[
+  ['Connecting to good vibes...','#8bdcff'],
+  ['Removing 2026 stress',' #ff79c6'],
+  ['Adding peaceful days and happy moments',' #8dffd5'],
+  ['Boosting confidence and exam success 📚','#8dffd5'],
+  ['Sending extra luck to a future doctor 🩺','#ffe58a']
+ ];
+ for(let i=0;i<tasks.length;i++){
+  if(token!==sequenceToken)return;
+  await typeLine(tasks[i][0],tasks[i][1].trim(),token);
+  $('bar').style.width=((i+1)/tasks.length*100)+'%';tone(420+i*90,.07);
+  await wait(450);
+ }
+ for(const n of ['3...','2...','1...']){await typeLine(n,'#ffe58a',token);tone(520,.12);await wait(350);}
+ if(token===sequenceToken)showWishes();
+}
+$('start').addEventListener('click',begin);
+$('skip').addEventListener('click',showWishes);
+$('again').addEventListener('click',()=>{running=false;particles=[];rockets=[];$('final').style.display='none';$('bar').style.width='0';$('log').innerHTML='';$('soundState').textContent='Sound effects: off';$('intro').hidden=false;});
+</script>
+</body>
+</html>
